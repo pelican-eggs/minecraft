@@ -10,9 +10,19 @@
     "description": "Magma successor for 1.20- with plugins and mods.",
     "features": null,
     "docker_images": {
-        "Java 17": "ghcr.io\/pelican-eggs\/yolks:java_17",
-        "Java 21": "ghcr.io\/pelican-eggs\/yolks:java_21",
-        "Java 25": "ghcr.io\/pelican-eggs\/yolks:java_25"
+        "Java 8": "ghcr.io/pelican-eggs/yolks:8",
+        "Java 8j9": "ghcr.io/pelican-eggs/yolks:8j9",
+        "Java 11": "ghcr.io/pelican-eggs/yolks:11",
+        "Java 11j9": "ghcr.io/pelican-eggs/yolks:11j9",
+        "Java 16": "ghcr.io/pelican-eggs/yolks:16",
+        "Java 16j9": "ghcr.io/pelican-eggs/yolks:16j9",
+        "Java 17": "ghcr.io/pelican-eggs/yolks:17",
+        "Java 19": "ghcr.io/pelican-eggs/yolks:19",
+        "Java 21": "ghcr.io/pelican-eggs/yolks:21",
+        "Java 22": "ghcr.io/pelican-eggs/yolks:22",
+        "Java 25": "ghcr.io/pelican-eggs/yolks:25",
+        "Java 26": "ghcr.io/pelican-eggs/yolks:26",
+        "Java 27": "ghcr.io/pelican-eggs/yolks:27"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -jar {{SERVER_JAR_FILE}} -minecraftVersion {{GAME_VERSION}}",

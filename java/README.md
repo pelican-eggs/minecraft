@@ -8,6 +8,11 @@ It’s set in infinitely-generated worlds of wide open terrain - icy mountains, 
 
 The minecraft server requires a single port for access (default 25565) but plugins or mods may require extra ports to enabled for the server.
 
+## [a05777MC](a05777mc)
+
+[a05777MC GitHub](https://github.com/a0571145/a05777MC)
+A standalone, zero-Java Rust Minecraft BedWars server supporting native 1.8.9–26.4.1+ cross-version clients without ViaVersion.
+
 ## [Cuberite](cuberite)
 
 [Cuberite Website](https://cuberite.org)
@@ -81,7 +86,7 @@ The second method requires you to know the id for both the modpack and version i
 - FTB_SEARCH_TERM: the modpack name to query for, must be at least 4 characters long.
   EX: for FTB: Interactions you would do "interactions".
 - FTB_VERSION_STRING: the string version that you want to install.
-  EX: for FTB: Interactions 2.0.2, you would put "2.0.2".
+  EX: for FTB: Interactions 2.0.2, you would do "2.0.2".
 
 ### Method 2
 

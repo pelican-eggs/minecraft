@@ -19,11 +19,8 @@
     ],
     "docker_images": {
         "Java 8": "ghcr.io/pelican-eggs/yolks:8",
-        "Java 8j9": "ghcr.io/pelican-eggs/yolks:8j9",
         "Java 11": "ghcr.io/pelican-eggs/yolks:11",
-        "Java 11j9": "ghcr.io/pelican-eggs/yolks:11j9",
         "Java 16": "ghcr.io/pelican-eggs/yolks:16",
-        "Java 16j9": "ghcr.io/pelican-eggs/yolks:16j9",
         "Java 17": "ghcr.io/pelican-eggs/yolks:17",
         "Java 19": "ghcr.io/pelican-eggs/yolks:19",
         "Java 21": "ghcr.io/pelican-eggs/yolks:21",

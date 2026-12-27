@@ -1,0 +1,121 @@
+_comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL'
+meta:
+  version: PLCN_v3
+  update_url: 'https://raw.githubusercontent.com/pelican-eggs/minecraft/refs/heads/main/java/nanolimbo/egg-nano-limbo.yaml'
+exported_at: '2026-12-27T09:36:43+00:00'
+name: NanoLimbo
+author: mail@wuffy.eu
+uuid: e12bdbe9-1c97-4198-bc6a-e67538ade8ab
+description: "This is lightweight minecraft limbo server, written on Java with Netty. The main goal of the project\nis maximum simplicity with a minimum number of sent and processed packets. This limbo is empty,\nthere are no ability to set schematic building since this is not necessary. You can send useful\ninformation in chat or BossBar.\r\n\r\nNo plugins, no logs. The server is fully clear. It only able keep a lot of players while the main\nserver is down."
+icon: 'data:image/png;base64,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'
+tags:
+  - minecraft
+features:
+  - eula
+  - java_version
+  - pid_limit
+docker_images:
+  'Java 25': 'ghcr.io/pelican-eggs/yolks:java_25'
+  'Java 21': 'ghcr.io/pelican-eggs/yolks:java_21'
+file_denylist: {  }
+startup_commands:
+  Default: 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}'
+config:
+  files:
+    settings.yml:
+      parser: yaml
+      find:
+        bind.ip: 0.0.0.0
+        bind.port: '{{server.allocations.default.port}}'
+  startup:
+    done: 'Server started on'
+  logs: {  }
+  stop: ^C
+scripts:
+  installation:
+    script: |-
+      #!/bin/bash
+      # NanoLimbo Installation Script
+      #
+      # Server Files: /mnt/server
+
+      if [ -z "${DOWNLOAD_URL}" ]; then
+          GITHUB_PACKAGE="Nan1t/NanoLimbo"
+          MATCH='/NanoLimbo[^/]*\.jar$'
+
+          ## get release info and download links
+          LATEST_JSON=$(curl --silent "https://api.github.com/repos/${GITHUB_PACKAGE}/releases/latest")
+          RELEASES=$(curl --silent "https://api.github.com/repos/${GITHUB_PACKAGE}/releases")
+          
+          if [ -z "${VERSION}" ] || [ "${VERSION}" == "latest" ]; then
+              DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i ${MATCH})
+          else
+              VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION "${VERSION}" '.[] | select(.tag_name==$VERSION) | .tag_name')
+              if [ "${VERSION}" == "${VERSION_CHECK}" ]; then
+                  DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION "${VERSION}" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i ${MATCH})
+              else
+                  echo -e "defaulting to latest release"
+                  DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url)
+              fi
+          fi
+      else
+          if curl --output /dev/null --silent --head --fail ${DOWNLOAD_URL}.jar; then
+              echo -e "Provided download link is valid. Proceeding to download"
+          else
+              echo -e "Provided download link is invalid. Exiting now"
+              exit 2
+          fi
+      fi
+
+      cd /mnt/server
+
+      echo "Downloading server file..."
+      echo -e "performing curl -sSL ${DOWNLOAD_URL}"
+      curl -sSL -o ${SERVER_JARFILE} ${DOWNLOAD_URL}
+
+      if [ ! -f "settings.yml" ]; then
+          echo "Creating settings file..."
+          curl -sSL -o settings.yml https://raw.githubusercontent.com/pelican-eggs/minecraft/refs/heads/main/java/nanolimbo/settings.yml
+      fi
+
+      ## install end
+      echo "-----------------------------------------"
+      echo "Installation completed..."
+      echo "-----------------------------------------"
+    container: 'ghcr.io/pelican-eggs/installers:debian'
+    entrypoint: bash
+variables:
+  -
+    name: 'Download URL'
+    description: "A URL to use to download.\r\nThis is optional! Let this field empty for the latest version."
+    env_variable: DOWNLOAD_URL
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 1
+  -
+    name: 'Server jar File'
+    description: 'The name of the server jarfile to run the server with.'
+    env_variable: SERVER_JARFILE
+    default_value: server.jar
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - 'regex:/^([\w\d._-]+)(\.jar)$/'
+    sort: 2
+  -
+    name: Version
+    description: 'The version of NanoLimbo to download. Use "latest" for latest.'
+    env_variable: VERSION
+    default_value: latest
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'max:20'
+    sort: 3

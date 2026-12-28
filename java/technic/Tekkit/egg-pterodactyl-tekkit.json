@@ -14,16 +14,16 @@
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io/pelican-eggs/yolks:8",
-        "Java 11": "ghcr.io/pelican-eggs/yolks:11",
-        "Java 16": "ghcr.io/pelican-eggs/yolks:16",
-        "Java 17": "ghcr.io/pelican-eggs/yolks:17",
-        "Java 19": "ghcr.io/pelican-eggs/yolks:19",
-        "Java 21": "ghcr.io/pelican-eggs/yolks:21",
-        "Java 22": "ghcr.io/pelican-eggs/yolks:22",
-        "Java 25": "ghcr.io/pelican-eggs/yolks:25",
-        "Java 26": "ghcr.io/pelican-eggs/yolks:26",
-        "Java 27": "ghcr.io/pelican-eggs/yolks:27"
+        "Java 8": "ghcr.io/pelican-eggs/yolks:java_8",
+        "Java 11": "ghcr.io/pelican-eggs/yolks:java_11",
+        "Java 16": "ghcr.io/pelican-eggs/yolks:java_16",
+        "Java 17": "ghcr.io/pelican-eggs/yolks:java_17",
+        "Java 19": "ghcr.io/pelican-eggs/yolks:java_19",
+        "Java 21": "ghcr.io/pelican-eggs/yolks:java_21",
+        "Java 22": "ghcr.io/pelican-eggs/yolks:java_22",
+        "Java 25": "ghcr.io/pelican-eggs/yolks:java_25",
+        "Java 26": "ghcr.io/pelican-eggs/yolks:java_26",
+        "Java 27": "ghcr.io/pelican-eggs/yolks:java_27"
     },
     "file_denylist": [],
     "startup": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar Tekkit.jar",

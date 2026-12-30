@@ -64,10 +64,10 @@ scripts:
 
       if [ -n "${DL_PATH}" ]; then
       	echo "Using supplied download url: ${DL_PATH}"
-      	DOWNLOAD_URL=$(eval echo "$(echo "${DL_PATH}" | sed 's/{{/${/g' 's/}}/}/g')")
+      	DOWNLOAD_URL=$(eval echo "$(echo "${DL_PATH}" | sed -e 's/{{/${/g' -e 's/}}/}/g')")
       else
-      	VER_EXISTS=$(curl -A "${USER_AGENT}" -s https://api.papermc.io/v2/projects/${PROJECT} | jq -r --arg VERSION $MINECRAFT_VERSION '.versions[] | contains($VERSION)' | grep -m1 true)
-      	LATEST_VERSION=$(curl -A "${USER_AGENT}" -s https://api.papermc.io/v2/projects/${PROJECT} | jq -r '.versions' | jq -r '.[-1]')
+      	VER_EXISTS=$(curl -A "${USER_AGENT}" -s https://fill.papermc.io/v3/projects/${PROJECT} | jq -r --arg VERSION $MINECRAFT_VERSION '.versions | any(.[]; index($VERSION))' | grep -m1 true)
+      	LATEST_VERSION=$(curl -A "${USER_AGENT}" -s https://fill.papermc.io/v3/projects/${PROJECT} | jq -r '.versions | to_entries | .[0].value[0]')
 
       	if [ "${VER_EXISTS}" = "true" ]; then
       		echo "Version is valid. Using version ${MINECRAFT_VERSION}"
@@ -76,8 +76,8 @@ scripts:
       		MINECRAFT_VERSION=${LATEST_VERSION}
       	fi
 
-      	BUILD_EXISTS=$(curl -A "${USER_AGENT}" -s https://api.papermc.io/v2/projects/${PROJECT}/versions/${MINECRAFT_VERSION} | jq -r --arg BUILD ${BUILD_NUMBER} '.builds[] | tostring | contains($BUILD)' | grep -m1 true)
-      	LATEST_BUILD=$(curl -A "${USER_AGENT}" -s https://api.papermc.io/v2/projects/${PROJECT}/versions/${MINECRAFT_VERSION} | jq -r '.builds' | jq -r '.[-1]')
+      	BUILD_EXISTS=$(curl -A "${USER_AGENT}" -s https://fill.papermc.io/v3/projects/${PROJECT}/versions/${MINECRAFT_VERSION} | jq -r --arg BUILD ${BUILD_NUMBER} '.builds[] | tostring | contains($BUILD)' | grep -m1 true)
+      	LATEST_BUILD=$(curl -A "${USER_AGENT}" -s https://fill.papermc.io/v3/projects/${PROJECT}/versions/${MINECRAFT_VERSION} | jq -r '.builds' | jq -r '.[0]')
 
       	if [ "${BUILD_EXISTS}" = "true" ]; then
       		echo "Build is valid for version ${MINECRAFT_VERSION}. Using build ${BUILD_NUMBER}"
@@ -86,13 +86,10 @@ scripts:
       		BUILD_NUMBER=${LATEST_BUILD}
       	fi
 
-      	JAR_NAME=${PROJECT}-${MINECRAFT_VERSION}-${BUILD_NUMBER}.jar
-
       	echo "Version being downloaded"
       	echo "MC Version: ${MINECRAFT_VERSION}"
       	echo "Build: ${BUILD_NUMBER}"
-      	echo "JAR Name of Build: ${JAR_NAME}"
-      	DOWNLOAD_URL=https://api.papermc.io/v2/projects/${PROJECT}/versions/${MINECRAFT_VERSION}/builds/${BUILD_NUMBER}/downloads/${JAR_NAME}
+      	DOWNLOAD_URL=$(curl -A "${USER_AGENT}" -s https://fill.papermc.io/v3/projects/${PROJECT}/versions/${MINECRAFT_VERSION}/builds/${BUILD_NUMBER} | jq -r '.downloads."server:default".url')
       fi
 
       echo "Running curl -A ${USER_AGENT} -o ${SERVER_JARFILE} ${DOWNLOAD_URL}"

@@ -1,0 +1,148 @@
+_comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL'
+meta:
+  version: PLCN_v3
+  update_url: 'https://raw.githubusercontent.com/pelican-eggs/minecraft/refs/heads/main/java/a05777mc/egg-a05777mc.yaml'
+exported_at: '2026-12-27T06:00:00+00:00'
+name: a05777MC
+author: a0571145@users.noreply.github.com
+uuid: a0577700-7600-4a57-b777-a05777000076
+description: |-
+  a05777MC is an open-source (AGPL-3.0) standalone Minecraft BedWars server written in Rust.
+  Requires zero Java/JVM (runs comfortably on 256MB+ RAM), supports native 1.8.9-26.4.1+ cross-version
+  clients without ViaVersion, and ships ready-to-play with a hub lobby, 18 original procedural maps
+  (36 mode configs), offline auth, skin restore, and predictive anti-cheat v2.
+  Note: Native Rust server (linux-x86_64, not Paper/Spigot); does not load traditional Java .jar plugins.
+tags:
+  - minecraft
+features:
+  - pid_limit
+docker_images:
+  Debian: 'ghcr.io/pelican-eggs/yolks:debian'
+file_denylist:
+  - a05777mc-server
+startup_commands:
+  'Start a05777MC': './a05777mc-server --config {{CONFIG_FILE}}'
+config:
+  files:
+    server.toml:
+      parser: file
+      find:
+        'bind_address =': 'bind_address = "0.0.0.0:{{server.allocations.default.port}}"'
+    server.en.toml:
+      parser: file
+      find:
+        'bind_address =': 'bind_address = "0.0.0.0:{{server.allocations.default.port}}"'
+  startup:
+    done: '0.0.0.0:'
+  logs: {}
+  stop: stop
+scripts:
+  installation:
+    script: |-
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      ARCH=$(uname -m)
+      if [ "${ARCH}" != "x86_64" ]; then
+          echo "ERROR: a05777MC currently provides linux-x86_64 binaries only (detected: ${ARCH})."
+          exit 1
+      fi
+
+      mkdir -p /mnt/server
+      cd /mnt/server
+
+      CURL_AUTH=()
+      if [ -n "${GITHUB_USER:-}" ] && [ -n "${GITHUB_OAUTH_TOKEN:-}" ]; then
+          echo "Using authenticated GitHub API requests"
+          CURL_AUTH=(-u "${GITHUB_USER}:${GITHUB_OAUTH_TOKEN}")
+      fi
+
+      GITHUB_PACKAGE="a0571145/a05777MC"
+      MATCH="linux-x86_64.tar.gz"
+
+      LATEST_JSON=$(curl --silent --fail "${CURL_AUTH[@]}" "https://api.github.com/repos/${GITHUB_PACKAGE}/releases/latest")
+      if [ -z "${VERSION:-}" ] || [ "${VERSION}" == "latest" ]; then
+          DOWNLOAD_URL=$(echo "${LATEST_JSON}" | jq -r --arg MATCH "${MATCH}" '.assets[] | select(.name | contains($MATCH)) | .browser_download_url' | head -n 1)
+      else
+          RELEASES=$(curl --silent --fail "${CURL_AUTH[@]}" "https://api.github.com/repos/${GITHUB_PACKAGE}/releases")
+          DOWNLOAD_URL=$(echo "${RELEASES}" | jq -r --arg VERSION "${VERSION}" --arg MATCH "${MATCH}" '.[] | select(.tag_name==$VERSION) | .assets[] | select(.name | contains($MATCH)) | .browser_download_url' | head -n 1)
+          if [ -z "${DOWNLOAD_URL}" ]; then
+              echo "Version ${VERSION} not found, falling back to latest release"
+              DOWNLOAD_URL=$(echo "${LATEST_JSON}" | jq -r --arg MATCH "${MATCH}" '.assets[] | select(.name | contains($MATCH)) | .browser_download_url' | head -n 1)
+          fi
+      fi
+
+      if [ -z "${DOWNLOAD_URL}" ]; then
+          echo "ERROR: Could not resolve download URL for ${GITHUB_PACKAGE} (${MATCH})."
+          exit 1
+      fi
+
+      echo "Downloading ${DOWNLOAD_URL}..."
+      curl -L --fail "${DOWNLOAD_URL}" -o a05777mc.tar.gz
+
+      TMP_DIR=$(mktemp -d)
+      tar -xzf a05777mc.tar.gz -C "${TMP_DIR}"
+      EXTRACTED_DIR=$(find "${TMP_DIR}" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+      if [ -n "${EXTRACTED_DIR}" ]; then
+          # Preserve existing user configs/data on reinstall
+          for item in "${EXTRACTED_DIR}"/*; do
+              base=$(basename "${item}")
+              if [ -e "/mnt/server/${base}" ] && { [ "${base}" = "server.toml" ] || [ "${base}" = "server.en.toml" ] || [ "${base}" = "data" ] || [ "${base}" = "config" ]; }; then
+                  echo "Preserving existing ${base}"
+              else
+                  cp -a "${item}" /mnt/server/
+              fi
+          done
+      else
+          cp -a "${TMP_DIR}"/* /mnt/server/
+      fi
+
+      rm -rf "${TMP_DIR}" a05777mc.tar.gz
+      chmod +x /mnt/server/a05777mc-server
+
+      echo "-----------------------------------------"
+      echo "a05777MC installation completed."
+      echo "-----------------------------------------"
+    container: 'ghcr.io/pelican-eggs/installers:debian'
+    entrypoint: bash
+variables:
+  - name: 'Server Version'
+    description: 'Release tag from https://github.com/a0571145/a05777MC/releases (e.g. latest or v0.0.76).'
+    env_variable: VERSION
+    default_value: latest
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+    sort: 1
+  - name: 'Config File'
+    description: 'Configuration file to load: server.toml (Simplified Chinese) or server.en.toml (English).'
+    env_variable: CONFIG_FILE
+    default_value: server.en.toml
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - 'in:server.toml,server.en.toml'
+    sort: 2
+  - name: 'GitHub User'
+    description: 'Optional GitHub username to avoid anonymous API rate limits.'
+    env_variable: GITHUB_USER
+    default_value: ''
+    user_viewable: false
+    user_editable: false
+    rules:
+      - nullable
+      - string
+    sort: 3
+  - name: 'GitHub OAuth Token'
+    description: 'Optional GitHub token to avoid anonymous API rate limits.'
+    env_variable: GITHUB_OAUTH_TOKEN
+    default_value: ''
+    user_viewable: false
+    user_editable: false
+    rules:
+      - nullable
+      - string
+    sort: 4
